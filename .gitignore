@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.gemini/
+.system_generated/
+scratch/
+task.md
+walkthrough.md
+implementation_plan.md

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result Prediction Dashboard</title>
+  <link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="logo-section">
+        <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM3.86 9L12 4.56 20.14 9 12 13.44 3.86 9z"/><path d="M6 13.11V18c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-4.89l-4 2.18-4-2.18z"/></svg></div>
+        <div class="logo-text"><h1>PREDICT.AI</h1><span>Student Results</span></div>
+      </div>
+      <div>
+        <h2 class="sidebar-title">Student Parameters</h2>
+        <div class="slider-group">
+          <div class="control-item">
+            <div class="control-header"><label for="study_hours" class="control-label">Study Hours</label><span id="hours_val" class="control-badge">5</span></div>
+            <input type="range" id="study_hours" min="1" max="12" value="5">
+          </div>
+          <div class="control-item">
+            <div class="control-header"><label for="attendance" class="control-label">Attendance %</label><span id="attendance_val" class="control-badge">75%</span></div>
+            <input type="range" id="attendance" min="40" max="100" value="75">
+          </div>
+          <div class="control-item">
+            <div class="control-header"><label for="previous_marks" class="control-label">Previous Marks</label><span id="marks_val" class="control-badge">60</span></div>
+            <input type="range" id="previous_marks" min="30" max="100" value="60">
+          </div>
+          <div class="control-item">
+            <div class="control-header"><label for="assignments" class="control-label">Assignments Done</label><span id="assignments_val" class="control-badge">5</span></div>
+            <input type="range" id="assignments" min="0" max="10" value="5">
+          </div>
+          <div class="control-item">
+            <div class="control-header"><label for="sleep_hours" class="control-label">Sleep Hours</label><span id="sleep_val" class="control-badge">7h</span></div>
+            <input type="range" id="sleep_hours" min="4" max="10" value="7">
+          </div>
+        </div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <section class="metrics-banner">
+        <div class="metric-card"><div class="metric-icon blue">📦</div><div class="metric-info"><span class="metric-title">Dataset Size</span><span id="stat_count" class="metric-value">500</span></div></div>
+        <div class="metric-card"><div class="metric-icon cyan">🧠</div><div class="metric-info"><span class="metric-title">Algorithm</span><span class="metric-value" style="font-size: 1.2rem; font-weight:700; margin-top:6px;">Logistic Reg.</span></div></div>
+        <div class="metric-card"><div class="metric-icon emerald">📈</div><div class="metric-info"><span class="metric-title">Avg Pass Rate</span><span id="stat_passrate" class="metric-value">84.2%</span></div></div>
+        <div class="metric-card"><div class="metric-icon amber">📚</div><div class="metric-info"><span class="metric-title">Avg Study/Marks</span><span class="metric-value" style="font-size: 1.25rem; font-weight:700; margin-top:4px;"><span id="stat_hours">6.4h</span> / <span id="stat_marks">63.8</span></span></div></div>
+      </section>
+      <nav class="tabs-bar">
+        <button class="tab-btn active" data-tab="predictor"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>Predictor Hub</button>
+        <button class="tab-btn" data-tab="insights"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>Data Insights</button>
+        <button class="tab-btn" data-tab="explorer"><svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 10H6v-2h8v2zm4-4H6v-2h12v2z"/></svg>Dataset Explorer</button>
+        <button class="tab-btn" data-tab="internals"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>AI Internals</button>
+      </nav>
+      <section id="predictor" class="tab-panel active">
+        <div class="prediction-grid">
+          <div class="glass-panel" id="pred_box">
+            <div class="panel-header"><span class="panel-title">Assessment Output</span><span class="pill-badge pass" style="background:rgba(255,255,255,0.05); color:var(--text-main);">LIVE ML</span></div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:1.5rem; justify-content:center; flex:1; padding:1rem 0;">
+              <h3 class="result-badge pass" id="result_badge">PASS</h3>
+              <div class="gauge-container">
+                <svg class="gauge-svg" viewBox="0 0 160 160">
+                  <defs>
+                    <linearGradient id="gradient-pass" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#06b6d4" /><stop offset="100%" stop-color="#10b981" /></linearGradient>
+                    <linearGradient id="gradient-fail" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ef4444" /><stop offset="100%" stop-color="#f59e0b" /></linearGradient>
+                  </defs>
+                  <circle class="gauge-track" cx="80" cy="80" r="70"></circle><circle class="gauge-fill pass" id="gauge_fill" cx="80" cy="80" r="70"></circle>
+                </svg>
+                <div class="gauge-label"><span class="gauge-percentage" id="gauge_percent">98.6%</span><span class="gauge-title">Probability</span></div>
+              </div>
+            </div>
+            <div class="details-subgrid">
+              <div class="sub-card"><span class="sub-card-label">Overall Index Score</span><span class="sub-card-value" id="score_badge">74.5</span></div>
+              <div class="sub-card"><span class="sub-card-label">Academic Rating</span><div class="stars-rating" id="stars_rating">⭐⭐⭐⭐</div><span class="rating-text good" id="rating_text">Very Good</span></div>
+            </div>
+          </div>
+          <div class="glass-panel">
+            <div class="panel-header"><span class="panel-title">AI Insights & Tips</span></div>
+            <div class="suggestions-panel"><div class="suggestions-list" id="suggestions_list"></div></div>
+          </div>
+        </div>
+      </section>
+      <section id="insights" class="tab-panel">
+        <div class="charts-grid">
+          <div class="chart-card-wrapper"><h3 class="chart-card-title">🎯 Real-Time Position Scatter Plot (Study Hours vs Marks)</h3><div class="chart-container"><canvas id="scatter_chart"></canvas></div></div>
+          <div class="chart-card-wrapper"><h3 class="chart-card-title">📊 Study Hours Distribution</h3><div class="chart-container"><canvas id="histogram_chart"></canvas></div></div>
+        </div>
+        <div class="charts-bottom">
+          <div class="chart-card-wrapper" style="min-height:380px;"><h3 class="chart-card-title">🍕 Overall Dataset Breakdown</h3><div class="chart-container"><canvas id="donut_chart"></canvas></div></div>
+          <div class="glass-panel" style="justify-content:center; gap:1rem; border-color:rgba(6,182,212,0.2);">
+            <h3 class="panel-title" style="color:var(--secondary)">Key Dataset Correlations</h3>
+            <div style="font-size:0.875rem; line-height:1.6; color:var(--text-muted); display:flex; flex-direction:column; gap:12px;">
+              <p>📍 <strong>Study-Hours Threshold:</strong> Studying &lt;3 hours raises fail rates to 84%.</p>
+              <p>📍 <strong>Attendance Buffer:</strong> High attendance acts as a robust academic safety net.</p>
+              <p>📍 <strong>Sleep & Resilience:</strong> Sleep parameters offer vital cognitive protection buffers.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="explorer" class="tab-panel">
+        <div class="glass-panel">
+          <div class="panel-header"><span class="panel-title">Historical Student Dataset</span><span class="table-stats-summary" id="table_summary">Showing 1 to 10 of 500 entries</span></div>
+          <div class="table-controls">
+            <div class="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="search_input" class="search-input" placeholder="Search student records...">
+            </div>
+            <button id="open_add_modal_btn" class="pagination-btn" style="background:linear-gradient(135deg,var(--primary),var(--secondary)); color:white; border:none; display:flex; align-items:center; gap:6px; padding:0.6rem 1.2rem;">
+              <span style="font-size:1.1rem; line-height:1; font-weight:bold;">+</span> Add Student
+            </button>
+          </div>
+          <div class="table-wrapper">
+            <table class="dataset-table">
+              <thead><tr><th data-sort="Hours_Study">Study Hours <span class="sort-indicator"> ↕</span></th><th data-sort="Attendance">Attendance <span class="sort-indicator"> ↕</span></th><th data-sort="Previous_Marks">Previous Marks <span class="sort-indicator"> ↕</span></th><th data-sort="Assignments_Done">Assignments Done <span class="sort-indicator"> ↕</span></th><th data-sort="Sleep_Hours">Sleep Hours <span class="sort-indicator"> ↕</span></th><th data-sort="Result">Result <span class="sort-indicator"> ↕</span></th></tr></thead>
+              <tbody id="table_body"></tbody>
+            </table>
+          </div>
+          <div class="pagination-container"><button id="prev_page" class="pagination-btn" disabled>&larr; Previous</button><span class="pagination-info" id="page_info">Page 1 of 50</span><button id="next_page" class="pagination-btn">Next &rarr;</button></div>
+        </div>
+      </section>
+      <section id="internals" class="tab-panel">
+        <div class="glass-panel">
+          <div class="panel-header"><span class="panel-title">Model Performance Evaluation</span></div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Evaluated dynamically in real-time over active dataset.</p>
+          <div class="metrics-banner" style="margin-bottom: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+            <div class="metric-card" style="padding: 1rem 1.25rem;"><div class="metric-info"><span class="metric-title">Accuracy</span><span id="perf_accuracy" class="metric-value" style="font-size:1.5rem; color:var(--secondary);">--%</span></div></div>
+            <div class="metric-card" style="padding: 1rem 1.25rem;"><div class="metric-info"><span class="metric-title">Precision</span><span id="perf_precision" class="metric-value" style="font-size:1.5rem; color:var(--success);">--%</span></div></div>
+            <div class="metric-card" style="padding: 1rem 1.25rem;"><div class="metric-info"><span class="metric-title">Recall</span><span id="perf_recall" class="metric-value" style="font-size:1.5rem; color:#818cf8;">--%</span></div></div>
+            <div class="metric-card" style="padding: 1rem 1.25rem;"><div class="metric-info"><span class="metric-title">F1 Score</span><span id="perf_f1" class="metric-value" style="font-size:1.5rem; color:var(--warning);">--%</span></div></div>
+          </div>
+          <div class="matrix-container" style="display:flex; gap:2rem; align-items:center; flex-wrap:wrap; margin-bottom:1.5rem;">
+            <div style="flex:1; min-width:320px;">
+              <span class="equation-title" style="margin-bottom:0.5rem; display:block;">Confusion Matrix</span>
+              <table class="confusion-matrix">
+                <thead><tr><th style="border:none; background:transparent;"></th><th class="matrix-header">Actual FAIL (0)</th><th class="matrix-header">Actual PASS (1)</th></tr></thead>
+                <tbody>
+                  <tr><th class="matrix-header-y">Predicted FAIL</th><td class="matrix-cell tn" id="cell_tn"><span class="matrix-cell-val" id="val_tn">0</span><span class="matrix-cell-label">True Negatives</span></td><td class="matrix-cell fn" id="cell_fn"><span class="matrix-cell-val" id="val_fn">0</span><span class="matrix-cell-label">False Negatives</span></td></tr>
+                  <tr><th class="matrix-header-y">Predicted PASS</th><td class="matrix-cell fp" id="cell_fp"><span class="matrix-cell-val" id="val_fp">0</span><span class="matrix-cell-label">False Positives</span></td><td class="matrix-cell tp" id="cell_tp"><span class="matrix-cell-val" id="val_tp">0</span><span class="matrix-cell-label">True Positives</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="flex:1.2; min-width:280px; font-size:0.85rem; line-height:1.6; color:var(--text-muted); display:flex; flex-direction:column; gap:8px;">
+              <p>📍 <strong>TN / TP:</strong> Model correctly classified student outcomes (Fail/Pass).</p>
+              <p>📍 <strong>FP / FN:</strong> Model classification errors (Type I / Type II errors).</p>
+            </div>
+          </div>
+          <div style="height:1px; background:var(--border-glow); margin:1.5rem 0;"></div>
+          <div class="equation-section">
+            <span class="equation-title">Mathematical Formula</span>
+            <div class="math-block">
+              Scaled_x = (x - mean) / std_scale<br>logit = Intercept + w₁·Scaled_Study + w₂·Scaled_Attendance + w₃·Scaled_Marks + w₄·Scaled_Assignments + w₅·Scaled_Sleep<br>Probability = 1 / (1 + e^(-logit))
+            </div>
+          </div>
+          <div class="equation-section" style="margin-top: 1.5rem;">
+            <span class="equation-title">Intercept & Feature Weight Coefficients</span>
+            <div style="font-size: 1.3rem; font-weight: 800; font-family: monospace; color: var(--secondary); margin-bottom: 0.5rem;">Baseline Intercept: +6.0972</div>
+            <div class="weights-grid" id="weights_container"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast_container" class="toast-container"></div>
+  <div id="add_student_modal" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <div class="panel-header"><span class="panel-title">Add New Student Record</span><button id="close_modal_btn" class="modal-close-btn">&times;</button></div>
+      <form id="add_student_form" class="modal-form">
+        <div class="form-grid">
+          <div class="form-group"><label for="new_study_hours" class="control-label">Study Hours (1-12)</label><input type="number" id="new_study_hours" min="1" max="12" value="6" required class="form-input"></div>
+          <div class="form-group"><label for="new_attendance" class="control-label">Attendance % (40-100)</label><input type="number" id="new_attendance" min="40" max="100" value="80" required class="form-input"></div>
+          <div class="form-group"><label for="new_marks" class="control-label">Previous Marks (30-100)</label><input type="number" id="new_marks" min="30" max="100" value="65" required class="form-input"></div>
+          <div class="form-group"><label for="new_assignments" class="control-label">Assignments Done (0-10)</label><input type="number" id="new_assignments" min="0" max="10" value="5" required class="form-input"></div>
+          <div class="form-group" style="grid-column: span 2;"><label for="new_sleep" class="control-label">Sleep Hours (4-10)</label><input type="number" id="new_sleep" min="4" max="10" value="7" required class="form-input"></div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label class="control-label">Actual Outcome</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="new_result_type" value="auto" checked><span>Auto-Predict</span></label>
+              <label class="radio-label"><input type="radio" name="new_result_type" value="1"><span>PASS</span></label>
+              <label class="radio-label"><input type="radio" name="new_result_type" value="0"><span>FAIL</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel_modal_btn" class="pagination-btn">Cancel</button>
+          <button type="submit" class="pagination-btn" style="background:linear-gradient(135deg,var(--primary),var(--secondary)); color:white; border:none; padding:0.6rem 1.5rem;">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
